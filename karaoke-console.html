@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>THE LINKS. KTV BATAM</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  :root{
+    --green:#00e676;
+    --green2:#00c853;
+    --neon:#39ff14;
+    --cyan:#00e5ff;
+    --yellow:#ffd600;
+    --red:#ff1744;
+    --border-g:1px solid #00e676;
+    --bg:#030303;
+    --panel:#060606;
+    --text:#ffffff;
+    --text2:#cccccc;
+  }
+
+  body{
+    font-family:'Rajdhani',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+  }
+
+  body::before{
+    content:'';
+    position:fixed;
+    left:0;top:0;bottom:0;width:6px;
+    background:linear-gradient(180deg,#f00,#ff7f00,#ff0,#0f0,#00f,#8b00ff,#f00);
+    z-index:100;
+  }
+  body::after{
+    content:'';
+    position:fixed;
+    right:0;top:0;bottom:0;width:6px;
+    background:linear-gradient(180deg,#f00,#ff7f00,#ff0,#0f0,#00f,#8b00ff,#f00);
+    z-index:100;
+  }
+
+  .top-bar{
+    display:flex;align-items:center;
+    border-bottom:2px solid var(--green);
+    flex-shrink:0;
+    height:52px;
+    background:#000;
+    box-shadow:0 0 14px rgba(0,230,118,0.35);
+    padding:0 8px 0 8px;
+    gap:6px;
+  }
+
+  .logo-box{
+    display:flex;align-items:center;gap:6px;
+    border:2px solid var(--green);
+    border-radius:4px;
+    padding:3px 10px;
+    background:rgba(0,230,118,0.05);
+    box-shadow:0 0 10px rgba(0,230,118,0.3);
+    flex-shrink:0;
+    min-width:130px;
+  }
+  .logo-img{font-size:22px;}
+  .logo-text{
+    font-family:'Orbitron',sans-serif;
+    font-size:15px;font-weight:900;
+    color:var(--green);
+    text-shadow:0 0 10px rgba(0,230,118,0.8);
+    line-height:1.1;
+    letter-spacing:1px;
+  }
+  .logo-sub{font-size:9px;color:rgba(0,230,118,0.6);font-weight:400;letter-spacing:2px;}
+
+  .cat-tabs{
+    display:flex;flex:1;height:100%;
+    align-items:stretch;
+  }
+  .cat-tab{
+    flex:1;border:none;cursor:pointer;
+    font-family:'Rajdhani',sans-serif;
+    font-size:13px;font-weight:700;
+    letter-spacing:1px;
+    color:var(--text2);
+    background:transparent;
+    border-left:1px solid rgba(0,230,118,0.2);
+    border-right:1px solid rgba(0,230,118,0.2);
+    transition:0.15s;
+    position:relative;
+  }
+  .cat-tab:hover{background:rgba(0,230,118,0.1);color:#fff;}
+  .cat-tab.active{
+    background:linear-gradient(180deg,rgba(0,230,118,0.25),rgba(0,230,118,0.08));
+    color:#fff;
+    border-bottom:3px solid var(--green);
+    text-shadow:0 0 8px rgba(0,230,118,0.6);
+  }
+
+  .room-info{
+    display:flex;align-items:center;gap:8px;
+    flex-shrink:0;
+    border:1px solid rgba(0,230,118,0.4);
+    border-radius:4px;
+    padding:4px 12px;
+    font-family:'Orbitron',sans-serif;
+    font-size:12px;font-weight:700;
+    color:var(--green);
+    background:rgba(0,230,118,0.05);
+    text-shadow:0 0 8px rgba(0,230,118,0.5);
+  }
+  .room-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 6px var(--green);
+    animation:pulse-dot 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse-dot{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+  .btn-open-player{
+    background:linear-gradient(135deg,rgba(0,230,118,0.2),rgba(0,200,83,0.15));
+    border:1px solid var(--green);
+    color:var(--green);
+    padding:5px 14px;
+    border-radius:4px;
+    cursor:pointer;
+    font-family:'Rajdhani',sans-serif;
+    font-size:13px;font-weight:700;
+    letter-spacing:1px;
+    transition:0.2s;
+    white-space:nowrap;
+    text-shadow:0 0 8px rgba(0,230,118,0.5);
+    box-shadow:0 0 8px rgba(0,230,118,0.2);
+  }
+  .btn-open-player:hover{background:rgba(0,230,118,0.3);box-shadow:0 0 14px rgba(0,230,118,0.5);}
+
+  .main{display:flex;flex:1;overflow:hidden;padding:6px;gap:6px;}
+
+  .left-col{
+    flex:1;min-width:0;
+    display:flex;flex-direction:column;
+    gap:5px;
+  }
+
+  .song-list-panel{
+    flex:1;min-height:0;
+    border:2px solid var(--green);
+    border-radius:4px;
+    background:#000;
+    box-shadow:0 0 10px rgba(0,230,118,0.2);
+    display:flex;overflow:hidden;
+  }
+
+  .song-table-wrap{flex:1;overflow:hidden;display:flex;flex-direction:column;}
+
+  .song-table-header{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background:rgba(0,230,118,0.12);
+    border-bottom:1px solid rgba(0,230,118,0.4);
+    padding:4px 12px;
+    font-size:11px;font-weight:700;letter-spacing:1.5px;
+    color:var(--green);
+    text-shadow:0 0 6px rgba(0,230,118,0.5);
+    flex-shrink:0;
+  }
+
+  .song-rows{flex:1;overflow-y:auto;}
+  .song-rows::-webkit-scrollbar{width:0;}
+
+  .song-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    padding:7px 12px;
+    cursor:pointer;
+    border-bottom:1px solid rgba(0,230,118,0.07);
+    transition:0.12s;
+  }
+  .song-row:hover{background:rgba(0,230,118,0.1);}
+  .song-row.playing{
+    background:rgba(0,230,118,0.18);
+    box-shadow:inset 0 0 0 1px rgba(0,230,118,0.4);
+  }
+  .song-row.now-play{
+    background:rgba(0,230,118,0.22);
+    animation:rowPulse 2s ease-in-out infinite;
+  }
+  @keyframes rowPulse{0%,100%{background:rgba(0,230,118,0.22);}50%{background:rgba(0,230,118,0.1);}}
+
+  .song-title-cell{
+    font-size:14px;font-weight:600;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    padding-right:12px;
+    color:#fff;
+  }
+  .song-row:hover .song-title-cell,
+  .song-row.playing .song-title-cell{color:var(--green);text-shadow:0 0 6px rgba(0,230,118,0.5);}
+
+  .song-artist-cell{
+    font-size:13px;font-weight:500;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    color:#aaa;
+  }
+  .song-row:hover .song-artist-cell,
+  .song-row.playing .song-artist-cell{color:#ccc;}
+
+  .scroll-arrows{
+    display:flex;flex-direction:column;
+    width:36px;flex-shrink:0;
+    border-left:1px solid rgba(0,230,118,0.3);
+    background:rgba(0,230,118,0.04);
+    justify-content:space-between;
+  }
+  .scroll-btn{
+    flex:1;border:none;cursor:pointer;background:transparent;
+    color:var(--green);font-size:16px;
+    display:flex;align-items:center;justify-content:center;
+    transition:0.15s;
+    max-height:40px;
+  }
+  .scroll-btn:hover{background:rgba(0,230,118,0.15);}
+  .scroll-btn.top-btn{border-bottom:1px solid rgba(0,230,118,0.2);}
+  .scroll-btn.bot-btn{border-top:1px solid rgba(0,230,118,0.2);}
+  .scroll-mid{flex:1;display:flex;align-items:center;justify-content:center;opacity:0.2;font-size:13px;}
+
+  .search-kb-panel{
+    flex-shrink:0;
+    border:2px solid var(--green);
+    border-radius:4px;
+    background:#000;
+    box-shadow:0 0 10px rgba(0,230,118,0.2);
+    padding:6px;
+    display:flex;flex-direction:column;gap:5px;
+  }
+
+  .search-row{
+    display:flex;align-items:center;gap:6px;
+  }
+  .search-label{
+    font-size:11px;font-weight:700;letter-spacing:1.5px;
+    color:rgba(0,230,118,0.6);
+    white-space:nowrap;
+  }
+  .search-input-wrap{flex:1;position:relative;}
+  #searchInput{
+    width:100%;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(0,230,118,0.5);
+    border-radius:3px;
+    color:#fff;
+    padding:6px 12px;
+    font-size:14px;font-weight:500;
+    font-family:'Rajdhani',sans-serif;
+    outline:none;
+    cursor:pointer;
+    letter-spacing:0.5px;
+  }
+  #searchInput:focus{border-color:var(--green);box-shadow:0 0 8px rgba(0,230,118,0.3);}
+  #searchInput::placeholder{color:rgba(255,255,255,0.2);font-style:italic;}
+
+  .vk-rows{display:flex;flex-direction:column;gap:4px;}
+  .vk-row{display:flex;justify-content:center;gap:4px;}
+
+  .vk-key{
+    height:42px;min-width:42px;flex:1;max-width:66px;
+    background:#111;
+    border:1px solid rgba(0,230,118,0.3);
+    color:#e0e0e0;
+    font-size:15px;font-weight:600;
+    border-radius:3px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:background 0.1s,transform 0.07s;
+    font-family:'Rajdhani',sans-serif;
+    letter-spacing:0.5px;
+    box-shadow:0 2px 0 rgba(0,230,118,0.15);
+  }
+  .vk-key:active,.vk-key.pressed{
+    background:rgba(0,230,118,0.35);
+    transform:scale(0.93);
+    box-shadow:0 0 8px rgba(0,230,118,0.5);
+    color:#fff;
+  }
+  .vk-key:hover{background:rgba(0,230,118,0.12);color:#fff;}
+  .vk-key.special{background:#0a0a0a;color:rgba(255,255,255,0.6);font-size:12px;flex:1.5;max-width:92px;border-color:rgba(0,230,118,0.2);}
+  .vk-key.space-key{flex:5;max-width:360px;font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:3px;}
+  .vk-key.action-key{
+    background:linear-gradient(135deg,rgba(0,230,118,0.4),rgba(0,200,83,0.3));
+    border-color:var(--green);
+    flex:2;max-width:120px;
+    font-size:13px;font-weight:800;
+    color:#fff;
+    box-shadow:0 0 10px rgba(0,230,118,0.4);
+    text-shadow:0 0 6px rgba(0,230,118,0.6);
+  }
+  .vk-key.delete-key{background:#1a0000;border-color:rgba(255,23,68,0.3);flex:1.5;max-width:92px;font-size:17px;color:#ff5252;}
+  .vk-key.shift-key{background:#0a0a0a;flex:1.5;max-width:92px;}
+  .vk-key.shift-key.active{background:rgba(0,230,118,0.3);color:var(--green);}
+
+  .right-col{
+    width:220px;flex-shrink:0;
+    display:flex;flex-direction:column;
+    gap:5px;
+  }
+
+  .preview-panel{
+    border:2px solid var(--green);
+    border-radius:4px;
+    background:#000;
+    box-shadow:0 0 10px rgba(0,230,118,0.2);
+    overflow:hidden;
+    flex-shrink:0;
+    position:relative;
+  }
+  .preview-title{
+    background:rgba(0,230,118,0.1);
+    border-bottom:1px solid rgba(0,230,118,0.3);
+    padding:3px 10px;
+    font-size:10px;font-weight:700;letter-spacing:2px;
+    color:var(--green);
+    display:flex;align-items:center;justify-content:space-between;
+    text-shadow:0 0 6px rgba(0,230,118,0.4);
+  }
+  .preview-close{
+    background:none;border:none;color:rgba(255,255,255,0.4);
+    cursor:pointer;font-size:12px;
+    transition:0.15s;
+  }
+  .preview-close:hover{color:#ff5252;}
+  .preview-thumb{
+    width:100%;height:120px;
+    object-fit:cover;
+    background:#111;
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,0.15);
+    font-size:28px;
+  }
+  .preview-thumb img{width:100%;height:120px;object-fit:cover;}
+  .preview-info{
+    padding:5px 8px;
+    font-size:11px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    color:#ddd;
+    border-top:1px solid rgba(0,230,118,0.15);
+  }
+  .preview-mini-bar{
+    display:flex;align-items:center;gap:6px;
+    padding:5px 8px;
+    border-top:1px solid rgba(0,230,118,0.15);
+  }
+  .mini-bar-track{
+    flex:1;height:3px;background:rgba(255,255,255,0.1);border-radius:2px;
+  }
+  .mini-bar-fill{
+    width:0%;height:100%;
+    background:var(--green);
+    border-radius:2px;
+    transition:width 1s linear;
+  }
+  .mini-btn{
+    background:none;border:none;color:var(--green);cursor:pointer;font-size:14px;
+    width:22px;height:22px;display:flex;align-items:center;justify-content:center;
+  }
+  .mini-btn:hover{color:#fff;}
+
+  .vol-pitch-panel{
+    border:2px solid var(--green);
+    border-radius:4px;
+    background:#000;
+    box-shadow:0 0 10px rgba(0,230,118,0.2);
+    padding:8px;
+    flex-shrink:0;
+  }
+  .vol-pitch-row{display:flex;gap:8px;}
+  .vp-block{
+    flex:1;
+    border:1px solid rgba(0,230,118,0.3);
+    border-radius:3px;
+    padding:5px;
+    background:rgba(0,230,118,0.03);
+    display:flex;flex-direction:column;gap:4px;
+    align-items:center;
+  }
+  .vp-label{
+    font-size:9px;font-weight:700;letter-spacing:2px;
+    color:rgba(0,230,118,0.7);
+    text-transform:uppercase;
+  }
+  .vp-value{
+    font-family:'Orbitron',sans-serif;
+    font-size:22px;font-weight:700;
+    color:var(--green);
+    text-shadow:0 0 10px rgba(0,230,118,0.6);
+    min-width:40px;text-align:center;
+    line-height:1;
+  }
+  .vp-btns{display:flex;gap:4px;}
+  .vp-btn{
+    width:28px;height:28px;
+    border:1px solid rgba(0,230,118,0.4);
+    background:rgba(0,230,118,0.08);
+    color:var(--green);
+    font-size:16px;font-weight:700;
+    border-radius:3px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:0.15s;font-family:'Rajdhani',sans-serif;
+  }
+  .vp-btn:hover{background:rgba(0,230,118,0.25);box-shadow:0 0 8px rgba(0,230,118,0.3);}
+  .vp-btn:active{transform:scale(0.9);}
+  .vp-k-btn{
+    width:24px;height:24px;
+    border-radius:50%;
+    border:2px solid var(--yellow);
+    background:rgba(255,214,0,0.1);
+    color:var(--yellow);
+    font-size:10px;font-weight:900;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;align-self:center;
+    font-family:'Orbitron',sans-serif;
+    box-shadow:0 0 8px rgba(255,214,0,0.3);
+  }
+
+  .action-panel{
+    border:2px solid var(--green);
+    border-radius:4px;
+    background:#000;
+    box-shadow:0 0 10px rgba(0,230,118,0.2);
+    overflow:hidden;
+    flex-shrink:0;
+  }
+  .action-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:rgba(0,230,118,0.15);
+  }
+  .action-btn{
+    background:#000;
+    border:none;cursor:pointer;
+    padding:9px 6px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    transition:0.15s;
+    color:var(--text2);
+    font-family:'Rajdhani',sans-serif;
+  }
+  .action-btn:hover{background:rgba(0,230,118,0.12);}
+  .action-btn:active{background:rgba(0,230,118,0.25);}
+  .action-btn.active-btn{
+    background:rgba(0,230,118,0.15);
+    color:var(--green);
+  }
+  .ab-icon{font-size:16px;}
+  .ab-label{font-size:9px;font-weight:700;letter-spacing:1px;white-space:nowrap;}
+
+  .qr-svc-panel{
+    border:2px solid var(--green);
+    border-radius:4px;
+    background:#000;
+    box-shadow:0 0 10px rgba(0,230,118,0.2);
+    flex:1;min-height:0;
+    overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .qr-row{
+    display:flex;align-items:center;gap:8px;
+    padding:6px 8px;
+    border-bottom:1px solid rgba(0,230,118,0.2);
+    flex-shrink:0;
+  }
+  .qr-box{
+    background:#fff;padding:3px;border-radius:3px;
+    width:50px;height:50px;flex-shrink:0;
+    overflow:hidden;
+  }
+  #qrcode canvas,#qrcode img{width:44px!important;height:44px!important;}
+  .qr-text{font-size:9px;color:rgba(255,255,255,0.4);line-height:1.5;}
+  .btn-scan{
+    background:rgba(0,230,118,0.1);
+    border:1px solid rgba(0,230,118,0.4);
+    color:var(--green);
+    padding:4px 8px;
+    border-radius:3px;
+    font-size:9px;font-weight:700;letter-spacing:0.5px;
+    cursor:pointer;font-family:'Rajdhani',sans-serif;
+    white-space:nowrap;
+    transition:0.2s;
+    display:block;
+    margin-top:3px;
+    text-align:center;
+  }
+  .btn-scan:hover{background:rgba(0,230,118,0.25);}
+
+  .svc-btns{
+    padding:6px;display:flex;flex-direction:column;gap:4px;flex:1;justify-content:center;
+  }
+  .svc-btn{
+    display:flex;align-items:center;gap:6px;
+    border:none;color:#fff;
+    padding:8px 10px;
+    border-radius:3px;cursor:pointer;
+    font-size:12px;font-weight:700;
+    letter-spacing:0.5px;
+    transition:all 0.15s;
+    width:100%;text-align:left;
+    font-family:'Rajdhani',sans-serif;
+  }
+  .svc-btn:hover{filter:brightness(1.3);}
+  .svc-btn:active{transform:scale(0.97);}
+  .svc-btn.food{background:linear-gradient(135deg,rgba(255,160,0,0.3),rgba(230,81,0,0.25));border:1px solid rgba(255,160,0,0.4);}
+  .svc-btn.billing{background:linear-gradient(135deg,rgba(0,200,230,0.2),rgba(0,150,180,0.2));border:1px solid rgba(0,200,230,0.35);}
+  .svc-btn.call{background:linear-gradient(135deg,rgba(0,230,118,0.2),rgba(0,150,80,0.2));border:1px solid rgba(0,230,118,0.35);}
+
+  .transport-bar{
+    flex-shrink:0;
+    border-top:2px solid var(--green);
+    background:#000;
+    box-shadow:0 0 12px rgba(0,230,118,0.25);
+    display:flex;align-items:center;
+    height:60px;
+    padding:0 8px;
+    gap:4px;
+  }
+
+  .transport-group{
+    display:flex;align-items:center;gap:4px;
+    border:1px solid rgba(0,230,118,0.3);
+    border-radius:4px;
+    padding:0 6px;
+    height:46px;
+    background:rgba(0,230,118,0.03);
+    flex:1;
+    justify-content:space-around;
+  }
+
+  .t-btn{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    background:none;border:none;cursor:pointer;
+    color:#ccc;
+    transition:0.15s;
+    padding:4px 8px;
+    border-radius:3px;
+    font-family:'Rajdhani',sans-serif;
+    min-width:50px;
+  }
+  .t-btn:hover{background:rgba(0,230,118,0.1);color:#fff;}
+  .t-btn:active{transform:scale(0.92);}
+  .t-btn .t-icon{font-size:18px;line-height:1;}
+  .t-btn .t-label{font-size:9px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,0.5);}
+  .t-btn:hover .t-label{color:var(--green);}
+
+  .t-btn.play-btn{
+    background:rgba(0,230,118,0.12);
+    border:1px solid rgba(0,230,118,0.4);
+    color:var(--green);
+  }
+  .t-btn.play-btn:hover{background:rgba(0,230,118,0.25);box-shadow:0 0 10px rgba(0,230,118,0.3);}
+  .t-btn.play-btn .t-label{color:var(--green);}
+  .t-btn.play-btn.paused-state{
+    background:rgba(255,214,0,0.1);
+    border-color:rgba(255,214,0,0.5);
+    color:var(--yellow);
+  }
+  .t-btn.play-btn.paused-state .t-label{color:var(--yellow);}
+
+  .t-btn.next-btn{color:#ccc;}
+  .t-btn.mute-btn{color:#ff5252;}
+  .t-btn.mute-btn .t-label{color:rgba(255,82,82,0.6);}
+  .t-btn.mute-btn:hover{background:rgba(255,23,68,0.1);}
+  .t-btn.call-btn{color:#ffd600;}
+  .t-btn.call-btn .t-label{color:rgba(255,214,0,0.6);}
+  .t-btn.call-btn:hover{background:rgba(255,214,0,0.1);}
+
+  .t-btn.active-state{
+    color:var(--green) !important;
+    text-shadow:0 0 8px rgba(0,230,118,0.7);
+  }
+  .t-btn.active-state .t-label{color:var(--green) !important;}
+
+  .timecode-box{
+    border:1px solid rgba(0,230,118,0.35);
+    border-radius:4px;
+    padding:4px 10px;
+    background:rgba(0,230,118,0.04);
+    flex-shrink:0;
+    min-width:100px;
+    font-family:'Orbitron',sans-serif;
+    font-size:10px;
+    color:var(--green);
+    line-height:1.8;
+    text-shadow:0 0 6px rgba(0,230,118,0.4);
+  }
+  .tc-label{font-size:8px;color:rgba(0,230,118,0.5);letter-spacing:1px;}
+
+  .now-playing-bar{
+    background:rgba(0,230,118,0.08);
+    border-bottom:1px solid rgba(0,230,118,0.2);
+    padding:2px 10px;
+    font-size:11px;
+    font-weight:600;
+    color:var(--green);
+    white-space:nowrap;
+    overflow:hidden;
+    flex-shrink:0;
+    display:flex;align-items:center;gap:8px;
+    letter-spacing:0.5px;
+    text-shadow:0 0 8px rgba(0,230,118,0.4);
+  }
+  .np-pulse{
+    width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;
+    animation:pulse-dot 1s ease-in-out infinite;
+    box-shadow:0 0 6px var(--green);
+  }
+
+  #_notif_box_{
+    position:fixed;bottom:70px;left:50%;transform:translateX(-50%);
+    background:rgba(0,20,0,0.95);
+    border:1px solid var(--green);
+    color:var(--green);padding:8px 20px;
+    border-radius:4px;z-index:99999;
+    font-size:13px;font-weight:700;
+    letter-spacing:0.5px;
+    display:none;white-space:nowrap;
+    box-shadow:0 0 20px rgba(0,230,118,0.4);
+    font-family:'Rajdhani',sans-serif;
+  }
+
+  .modal-overlay{
+    display:none;position:fixed;inset:0;
+    background:rgba(0,0,0,0.7);
+    z-index:8999;
+    backdrop-filter:blur(2px);
+  }
+  .modal-overlay.visible{display:flex;align-items:center;justify-content:center;}
+  .modal-box{
+    background:#050505;
+    border:2px solid var(--green);
+    border-radius:6px;
+    padding:20px;
+    box-shadow:0 0 30px rgba(0,230,118,0.35);
+    min-width:320px;max-width:90vw;
+  }
+  .modal-title{
+    font-size:14px;font-weight:700;letter-spacing:2px;
+    color:var(--green);text-transform:uppercase;
+    margin-bottom:14px;
+    border-bottom:1px solid rgba(0,230,118,0.3);
+    padding-bottom:8px;
+    font-family:'Orbitron',sans-serif;
+  }
+  .modal-body{font-size:13px;color:#ccc;margin-bottom:16px;line-height:1.6;}
+  .modal-close{
+    background:rgba(0,230,118,0.1);
+    border:1px solid rgba(0,230,118,0.4);
+    color:var(--green);
+    padding:6px 18px;border-radius:3px;
+    cursor:pointer;font-family:'Rajdhani',sans-serif;
+    font-size:13px;font-weight:700;
+    transition:0.2s;
+  }
+  .modal-close:hover{background:rgba(0,230,118,0.25);}
+
+  .search-overlay{
+    display:none;
+    position:absolute;inset:0;
+    background:#000;
+    z-index:10;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  .search-overlay.visible{display:flex;}
+  .search-overlay-header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:5px 10px;
+    background:rgba(0,230,118,0.08);
+    border-bottom:1px solid rgba(0,230,118,0.3);
+    flex-shrink:0;
+    font-size:11px;font-weight:700;letter-spacing:1.5px;
+    color:var(--green);
+  }
+  .search-overlay-close{
+    background:none;border:none;color:rgba(255,255,255,0.5);
+    cursor:pointer;font-size:13px;transition:0.15s;
+  }
+  .search-overlay-close:hover{color:#ff5252;}
+  .search-overlay-list{flex:1;overflow-y:auto;}
+  .search-overlay-list::-webkit-scrollbar{width:4px;}
+  .search-overlay-list::-webkit-scrollbar-thumb{background:rgba(0,230,118,0.3);border-radius:2px;}
+
+  .sr-item{
+    display:flex;align-items:center;gap:8px;
+    padding:7px 10px;
+    cursor:pointer;
+    border-bottom:1px solid rgba(0,230,118,0.07);
+    transition:0.12s;
+  }
+  .sr-item:hover{background:rgba(0,230,118,0.1);}
+  .sr-thumb{
+    width:60px;height:40px;object-fit:cover;
+    border-radius:2px;background:#111;flex-shrink:0;
+  }
+  .sr-info{flex:1;min-width:0;}
+  .sr-title{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;}
+  .sr-channel{font-size:10px;color:#888;margin-top:1px;}
+  .sr-add{
+    background:rgba(0,230,118,0.15);
+    border:1px solid rgba(0,230,118,0.4);
+    color:var(--green);
+    width:26px;height:26px;
+    border-radius:50%;font-size:16px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;transition:0.15s;
+    box-shadow:0 0 6px rgba(0,230,118,0.3);
+  }
+  .sr-add:hover{background:rgba(0,230,118,0.35);transform:scale(1.1);}
+
+  .placeholder-msg{
+    padding:20px;color:rgba(255,255,255,0.25);
+    font-size:12px;text-align:center;line-height:1.8;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="logo-box">
+    <span class="logo-img">🎤</span>
+    <div>
+      <div class="logo-text">THE LINKS</div>
+      <div class="logo-sub">KTV · BATAM</div>
+    </div>
+  </div>
+
+  <div class="cat-tabs">
+    <button class="cat-tab active" onclick="filterCat(this,'all')">ALL</button>
+    <button class="cat-tab" onclick="filterCat(this,'indonesia')">INDONESIA</button>
+    <button class="cat-tab" onclick="filterCat(this,'english')">ENGLISH</button>
+    <button class="cat-tab" onclick="filterCat(this,'mandarin')">MANDARIN</button>
+    <button class="cat-tab" onclick="filterCat(this,'other')">OTHER</button>
+    <button class="cat-tab" onclick="filterCat(this,'new')">NEW RELEASE</button>
+    <button class="cat-tab" onclick="filterCat(this,'top100')">TOP 100</button>
+  </div>
+
+  <div class="room-info">
+    <div class="room-dot"></div>
+    ROOM 05
+  </div>
+  <button class="btn-open-player" id="openPlayerBtn">📺 BUKA LAYAR 2</button>
+</div>
+
+<!-- NOW PLAYING BAR -->
+<div class="now-playing-bar" id="nowPlayingBar">
+  <div class="np-pulse"></div>
+  <span id="nowPlayingText">Belum ada lagu yang diputar — pilih lagu dari daftar</span>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- LEFT COLUMN -->
+  <div class="left-col">
+
+    <!-- Song list / Search results -->
+    <div class="song-list-panel" style="position:relative;">
+      <div class="song-table-wrap">
+        <div class="song-table-header">
+          <span>TITLE / JUDUL LAGU</span>
+          <span>ARTIST / PENYANYI</span>
+        </div>
+        <div class="song-rows" id="songRows">
+          <div class="placeholder-msg">Gunakan keyboard di bawah untuk mencari lagu karaoke YouTube</div>
+        </div>
+      </div>
+      <div class="scroll-arrows">
+        <button class="scroll-btn top-btn" onclick="scrollSongs(-3)">▲▲</button>
+        <button class="scroll-btn" onclick="scrollSongs(-1)">▲</button>
+        <div class="scroll-mid">●</div>
+        <button class="scroll-btn" onclick="scrollSongs(1)">▼</button>
+        <button class="scroll-btn bot-btn" onclick="scrollSongs(3)">▼▼</button>
+      </div>
+
+      <!-- Search overlay -->
+      <div class="search-overlay" id="searchOverlay">
+        <div class="search-overlay-header">
+          <span>🔍 HASIL PENCARIAN YOUTUBE</span>
+          <button class="search-overlay-close" onclick="closeSearchOverlay()">✕ TUTUP</button>
+        </div>
+        <div class="search-overlay-list" id="searchResults">
+          <div class="placeholder-msg">Mencari...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search + Keyboard -->
+    <div class="search-kb-panel">
+      <div class="search-row">
+        <span class="search-label">TITLE / JUDUL LAGU</span>
+        <div class="search-input-wrap">
+          <input id="searchInput" type="text" placeholder="Ketik judul lagu..." readonly />
+        </div>
+        <button class="vk-key action-key" style="flex:none;width:80px;height:36px;" onclick="doSearch()">CARI ⏎</button>
+      </div>
+      <div class="vk-rows" id="vkRows"></div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT COLUMN -->
+  <div class="right-col">
+
+    <!-- Preview panel -->
+    <div class="preview-panel" id="previewPanel">
+      <div class="preview-title">
+        <span>◀ SONG PREVIEW</span>
+        <button class="preview-close" onclick="document.getElementById('previewPanel').style.display='none'">✕</button>
+      </div>
+      <div class="preview-thumb" id="previewThumb">🎵</div>
+      <div class="preview-info" id="previewInfo" style="color:rgba(255,255,255,0.3);font-style:italic;">Pilih lagu untuk preview</div>
+      <div class="preview-mini-bar">
+        <button class="mini-btn" id="miniPlayPauseBtn" onclick="togglePlayPause()" title="Play / Pause">▶</button>
+        <div class="mini-bar-track"><div class="mini-bar-fill" id="miniBarFill"></div></div>
+        <button class="mini-btn" style="font-size:12px;" onclick="nextSong()" title="Next Song">⏭</button>
+      </div>
+    </div>
+
+    <!-- Volume / Pitch -->
+    <div class="vol-pitch-panel">
+      <div class="vol-pitch-row">
+        <div class="vp-block">
+          <div class="vp-label">VOLUME</div>
+          <div class="vp-value" id="volVal">80</div>
+          <div class="vp-btns">
+            <button class="vp-btn" onclick="changeVol(-5)">−</button>
+            <button class="vp-btn" onclick="changeVol(5)">+</button>
+          </div>
+        </div>
+        <div class="vp-block">
+          <div class="vp-label">PITCH</div>
+          <div class="vp-value" id="pitchVal">0</div>
+          <div class="vp-btns">
+            <button class="vp-btn" onclick="changePitch(-1)">−</button>
+            <button class="vp-btn" onclick="changePitch(1)">+</button>
+          </div>
+          <div class="vp-k-btn" title="Reset Pitch" onclick="resetPitch()">K</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="action-panel">
+      <div class="action-grid">
+        <button class="action-btn active-btn" onclick="showQueuePanel()">
+          <span class="ab-icon">☰</span>
+          <span class="ab-label">SONG PLAYLIST</span>
+        </button>
+        <button class="action-btn" id="previewToggleBtn" onclick="togglePreviewPanel()">
+          <span class="ab-icon">▣</span>
+          <span class="ab-label">PREVIEW</span>
+        </button>
+        <button class="action-btn" onclick="callService('request')">
+          <span class="ab-icon">🎵</span>
+          <span class="ab-label">SONG REQUEST</span>
+        </button>
+        <button class="action-btn" onclick="callService('chat')">
+          <span class="ab-icon">💬</span>
+          <span class="ab-label">CHATTING</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- QR + Service -->
+    <div class="qr-svc-panel">
+      <div class="qr-row" id="qr-container">
+        <div class="qr-box"><div id="qrcode"></div></div>
+        <div class="qr-text">
+          <div style="color:rgba(0,230,118,0.7);font-weight:700;margin-bottom:2px;">REMOTE CONTROL</div>
+          <div>Scan untuk kontrol<br>dari smartphone</div>
+          <button class="btn-scan" onclick="showNotif('📱 Scan QR Code untuk remote control!')">📱 SCAN &amp; CONNECT</button>
+        </div>
+      </div>
+      <div class="svc-btns">
+        <button class="svc-btn food" onclick="callService('food')">🍔 &nbsp;FOOD &amp; DRINKS</button>
+        <button class="svc-btn billing" onclick="callService('billing')">🧾 &nbsp;BILLING</button>
+        <button class="svc-btn call" onclick="callService('call')">📞 &nbsp;CALL SERVICE</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TRANSPORT BAR -->
+<div class="transport-bar">
+  <div class="transport-group">
+    <button class="t-btn play-btn" id="playBtn" onclick="togglePlayPause()">
+      <span class="t-icon" id="playBtnIcon">▶</span>
+      <span class="t-label" id="playBtnLabel">PLAY</span>
+    </button>
+    <button class="t-btn next-btn" onclick="nextSong()">
+      <span class="t-icon">⏭</span>
+      <span class="t-label">NEXT</span>
+    </button>
+    <button class="t-btn" id="repeatBtn" onclick="toggleRepeat(this)">
+      <span class="t-icon">🔁</span>
+      <span class="t-label">REPEAT</span>
+    </button>
+    <button class="t-btn mute-btn" id="muteBtn" onclick="toggleMute(this)">
+      <span class="t-icon" id="muteBtnIcon">🔊</span>
+      <span class="t-label">MUTE</span>
+    </button>
+    <button class="t-btn" id="vocalBtn" onclick="toggleVocal(this)">
+      <span class="t-icon">🎤</span>
+      <span class="t-label">VOCAL</span>
+    </button>
+    <button class="t-btn call-btn" onclick="callService('call')">
+      <span class="t-icon">📞</span>
+      <span class="t-label">CALL</span>
+    </button>
+  </div>
+
+  <div class="timecode-box">
+    <div class="tc-label">ELAPSED</div>
+    <div id="tcElapsed">00:00:00</div>
+    <div class="tc-label">TOTAL</div>
+    <div id="tcTotal">00:00:00</div>
+  </div>
+</div>
+
+<!-- Queue Modal -->
+<div class="modal-overlay" id="queueModal">
+  <div class="modal-box" style="min-width:420px;max-width:600px;">
+    <div class="modal-title">☰ SONG PLAYLIST — ANTRIAN LAGU</div>
+    <div id="queueModalBody" style="max-height:50vh;overflow-y:auto;">
+      <div class="placeholder-msg">Belum ada lagu dalam antrian.</div>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:8px;align-items:center;">
+      <span id="queueModalCount" style="font-size:12px;color:rgba(0,230,118,0.6);font-weight:700;flex:1;">0 lagu</span>
+      <button onclick="clearPlaylist();document.getElementById('queueModal').classList.remove('visible');" class="modal-close" style="background:rgba(255,23,68,0.1);border-color:rgba(255,23,68,0.4);color:#ff5252;">🗑 Hapus Semua</button>
+      <button onclick="document.getElementById('queueModal').classList.remove('visible');" class="modal-close">✕ TUTUP</button>
+    </div>
+  </div>
+</div>
+
+<div id="_notif_box_"></div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const isRemote = (new URLSearchParams(window.location.search).get('remote') === 'true');
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBEx2cWIr5e1vZamz65kq8cO1JQ0cUAzuQ",
+  authDomain: "karaoke-control.firebaseapp.com",
+  databaseURL: "https://karaoke-control-default-rtdb.firebaseio.com",
+  projectId: "karaoke-control",
+  storageBucket: "karaoke-control.firebasestorage.app",
+  messagingSenderId: "868744728649",
+  appId: "1:868744728649:web:500e5bec0ce4ca70f62f98"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+const API_KEY = "AIzaSyDRqyB5XtgdHTtDVbhuIR5cL6OqDTZlFgE";
+
+let playlist = [];
+let currentIndex = 0;
+let playerWindow = null;
+let playerReady = false;
+let pendingVideoId = null;
+let currentCatFilter = 'all';
+let volVal = 80;
+let pitchVal = 0;
+let repeatMode = false;
+let muteMode = false;
+let vocalMode = true;
+let isPlaying = false;
+let elapsedSeconds = 0;
+let elapsedTimer = null;
+
+/* ---------- Player HTML for Screen 2 ---------- */
+function getPlayerHTML() {
+  return '<!doctype html><html><head><meta charset="utf-8"><title>THE LINKS KTV — LAYAR 2</title>' +
+    '<style>' +
+    '*{margin:0;padding:0;box-sizing:border-box;}' +
+    'body{background:#000;width:100vw;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;}' +
+    '#yt-container{width:100vw;height:100vh;position:fixed;top:0;left:0;}' +
+    '#yt-container iframe{width:100%!important;height:100%!important;border:none;}' +
+    '.idle-screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;' +
+    'background:radial-gradient(ellipse at center,#0a1a0a 0%,#000 70%);z-index:1;transition:opacity 0.5s;}' +
+    '.idle-screen.hidden{opacity:0;pointer-events:none;}' +
+    '.idle-logo{font-family:monospace;font-size:48px;font-weight:900;color:#00e676;text-shadow:0 0 30px #00e676,0 0 60px #00e676;letter-spacing:4px;margin-bottom:10px;}' +
+    '.idle-sub{font-family:monospace;font-size:16px;color:rgba(0,230,118,0.5);letter-spacing:8px;}' +
+    '.idle-bar{width:200px;height:2px;background:rgba(0,230,118,0.2);border-radius:2px;margin-top:30px;overflow:hidden;}' +
+    '.idle-bar-fill{width:0%;height:100%;background:#00e676;box-shadow:0 0 8px #00e676;animation:barLoop 2s ease-in-out infinite;}' +
+    '@keyframes barLoop{0%{width:0%;}50%{width:100%;}100%{width:0%;}}' +
+    '</style></head>' +
+    '<body>' +
+    '<div class="idle-screen" id="idleScreen">' +
+    '<div class="idle-logo">THE LINKS</div>' +
+    '<div class="idle-sub">KTV · BATAM</div>' +
+    '<div class="idle-bar"><div class="idle-bar-fill"></div></div>' +
+    '</div>' +
+    '<div id="yt-container"><div id="player"></div></div>' +
+    '<script>' +
+    'var player,progTimer,ytReady=false,pendingId=null;' +
+    'document.addEventListener("dblclick",function(){' +
+    '  if(document.fullscreenElement)document.exitFullscreen();' +
+    '  else document.documentElement.requestFullscreen().catch(function(){});' +
+    '});' +
+    'document.addEventListener("keydown",function(e){' +
+    '  if(e.key==="Escape"&&document.fullscreenElement)document.exitFullscreen();' +
+    '});' +
+    'window.addEventListener("message",function(e){' +
+    '  try{' +
+    '    var d=e.data;' +
+    '    if(!d||!d.type)return;' +
+    '    if(d.type==="play"){' +
+    '      document.getElementById("idleScreen").classList.add("hidden");' +
+    '      if(ytReady&&player){player.loadVideoById(d.id);document.documentElement.requestFullscreen().catch(function(){});}' +
+    '      else{pendingId=d.id;}' +
+    '    }' +
+    '    if(d.type==="pause"&&player){player.pauseVideo();}' +
+    '    if(d.type==="resume"&&player){player.playVideo();}' +
+    '    if(d.type==="volume"&&player){player.setVolume(d.val);}' +
+    '    if(d.type==="mute"&&player){d.val?player.mute():player.unMute();}' +
+    '    if(d.type==="seek"&&player){player.seekTo(d.val,true);}' +
+    '  }catch(err){}' +
+    '});' +
+    'function sendProgress(){' +
+    '  try{var c=player.getCurrentTime(),d=player.getDuration();' +
+    '  window.opener.postMessage({type:"progress",current:c,duration:d},"*");}catch(ex){}' +
+    '}' +
+    'function onYouTubeIframeAPIReady(){' +
+    '  player=new YT.Player("player",{width:"100%",height:"100%",videoId:"",' +
+    '  playerVars:{autoplay:1,controls:1,rel:0,fs:1,iv_load_policy:3,modestbranding:1,playsinline:1},' +
+    '  events:{' +
+    '    onReady:function(e){' +
+    '      ytReady=true;' +
+    '      try{window.opener.postMessage("ready","*");}catch(ex){}' +
+    '      if(pendingId){player.loadVideoById(pendingId);pendingId=null;document.documentElement.requestFullscreen().catch(function(){});}' +
+    '    },' +
+    '    onStateChange:function(e){' +
+    '      try{window.opener.postMessage({type:"statechange",state:e.data},"*");}catch(ex){}' +
+    '      if(e.data===0){try{window.opener.postMessage({type:"ended"},"*");}catch(ex){}}' +
+    '      if(e.data===1){clearInterval(progTimer);progTimer=setInterval(sendProgress,500);}' +
+    '      if(e.data===2||e.data===0){clearInterval(progTimer);}' +
+    '    }' +
+    '  }});' +
+    '}' +
+    '<\/script>' +
+    '<script src="https://www.youtube.com/iframe_api"><\/script>' +
+    '</body></html>';
+}
+
+/* ---------- Open Player on Screen 2 ---------- */
+function openPlayer() {
+  if (isRemote) return;
+  if (!playerWindow || playerWindow.closed) {
+    playerReady = false;
+    const sw = screen.width;
+    const sh = screen.height;
+    const targetLeft = window.screen.availWidth;
+    playerWindow = window.open(
+      '',
+      'ktv_player_screen2',
+      'width=' + sw + ',height=' + sh + ',left=' + targetLeft + ',top=0,toolbar=no,menubar=no,scrollbars=no,resizable=yes,status=no'
+    );
+    if (!playerWindow) {
+      showNotif('⚠ Popup diblokir browser — izinkan popup untuk Layar 2');
+      return;
+    }
+    playerWindow.document.open();
+    playerWindow.document.write(getPlayerHTML());
+    playerWindow.document.close();
+  } else {
+    playerWindow.focus();
+  }
+  showNotif('📺 Layar 2 dibuka — siap memutar');
+}
+
+/* ---------- Play / Pause Toggle ---------- */
+function togglePlayPause() {
+  if (isPlaying) {
+    pauseVideo();
+  } else {
+    if (!playlist.length) { showNotif('⚠ Tidak ada lagu dalam antrian'); return; }
+    if (playerWindow && !playerWindow.closed && playerReady) {
+      resumeVideo();
+    } else {
+      playSelected();
+    }
+  }
+}
+
+function resumeVideo() {
+  if (isRemote) return;
+  try { playerWindow?.postMessage({ type: 'resume' }, '*'); } catch(e) {}
+  isPlaying = true;
+  updatePlayBtn();
+  startProgressTimer();
+  showNotif('▶ Melanjutkan pemutaran');
+}
+
+/* ---------- update PLAY button visual ---------- */
+function updatePlayBtn() {
+  const btn = document.getElementById('playBtn');
+  const icon = document.getElementById('playBtnIcon');
+  const label = document.getElementById('playBtnLabel');
+  const miniBtn = document.getElementById('miniPlayPauseBtn');
+  if (!btn) return;
+  if (isPlaying) {
+    icon.textContent = '⏸';
+    label.textContent = 'PAUSE';
+    btn.classList.add('paused-state');
+    if (miniBtn) miniBtn.textContent = '⏸';
+  } else {
+    icon.textContent = '▶';
+    label.textContent = 'PLAY';
+    btn.classList.remove('paused-state');
+    if (miniBtn) miniBtn.textContent = '▶';
+  }
+}
+
+/* ---------- category filter ---------- */
+function filterCat(btn, cat) {
+  document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentCatFilter = cat;
+  const q = document.getElementById('searchInput').value.trim();
+  if (q) doSearch();
+}
+
+/* ---------- scroll song list ---------- */
+function scrollSongs(n) {
+  const el = document.getElementById('songRows');
+  el.scrollBy({ top: n * 44, behavior: 'smooth' });
+}
+
+/* ---------- Vol / Pitch ---------- */
+function changeVol(d) {
+  volVal = Math.max(0, Math.min(100, volVal + d));
+  document.getElementById('volVal').textContent = volVal;
+  try { playerWindow?.postMessage({ type: 'volume', val: volVal }, '*'); } catch(e) {}
+  showNotif('🔊 Volume: ' + volVal + '%');
+}
+
+function changePitch(d) {
+  pitchVal = Math.max(-7, Math.min(7, pitchVal + d));
+  document.getElementById('pitchVal').textContent = (pitchVal > 0 ? '+' : '') + pitchVal;
+  try { playerWindow?.postMessage({ type: 'pitch', val: pitchVal }, '*'); } catch(e) {}
+  showNotif('🎵 Pitch: ' + (pitchVal > 0 ? '+' : '') + pitchVal);
+}
+
+function resetPitch() {
+  pitchVal = 0;
+  document.getElementById('pitchVal').textContent = '0';
+  try { playerWindow?.postMessage({ type: 'pitch', val: 0 }, '*'); } catch(e) {}
+  showNotif('🎵 Pitch di-reset ke 0');
+}
+
+/* ---------- transport ---------- */
+function toggleRepeat(btn) {
+  repeatMode = !repeatMode;
+  btn.classList.toggle('active-state', repeatMode);
+  showNotif(repeatMode ? '🔁 Repeat ON' : '🔁 Repeat OFF');
+}
+
+function toggleMute(btn) {
+  muteMode = !muteMode;
+  btn.classList.toggle('active-state', muteMode);
+  document.getElementById('muteBtnIcon').textContent = muteMode ? '🔇' : '🔊';
+  try { playerWindow?.postMessage({ type: 'mute', val: muteMode }, '*'); } catch(e) {}
+  showNotif(muteMode ? '🔇 Mute ON' : '🔊 Mute OFF');
+}
+
+function toggleVocal(btn) {
+  vocalMode = !vocalMode;
+  btn.classList.toggle('active-state', vocalMode);
+  showNotif(vocalMode ? '🎤 Vocal ON' : '🎤 Vocal OFF (Instrumental)');
+}
+
+/* ---------- service call ---------- */
+function callService(type) {
+  const labels = { food:'Food & Drinks', billing:'Billing', call:'Call Service', request:'Song Request', chat:'Chatting' };
+  showNotif('📲 ' + (labels[type] || type) + ' — mengirim permintaan...');
+  db.ref('service_requests').push({ type, room:'Room 05', ts:Date.now() }).catch(() => {});
+}
+
+/* ---------- notification ---------- */
+function showNotif(text) {
+  let n = document.getElementById('_notif_box_');
+  if (!n) { n = document.createElement('div'); n.id = '_notif_box_'; document.body.appendChild(n); }
+  n.textContent = text; n.style.display = 'block';
+  clearTimeout(n._t);
+  n._t = setTimeout(() => n.style.display = 'none', 2500);
+}
+
+/* ---------- sendCmd ---------- */
+function sendCmd(action, payload = null) {
+  db.ref('commands').push({ action, payload, ts: Date.now() }).catch(() => {});
+}
+
+/* ---------- Firebase commands ---------- */
+if (!isRemote) {
+  db.ref('commands').on('child_added', snapshot => {
+    const cmd = snapshot.val(); const key = snapshot.key;
+    if (!cmd || !cmd.action) { if (key) snapshot.ref.remove().catch(() => {}); return; }
+    switch (cmd.action) {
+      case 'play':
+        if (!playerWindow || playerWindow.closed) openPlayer();
+        setTimeout(() => playSelected(), 300);
+        break;
+      case 'pause': pauseVideo(); break;
+      case 'next': nextSong(); break;
+      case 'clear': clearPlaylist(); break;
+      case 'add':
+        if (cmd.payload?.id) {
+          playlist.push({ id: cmd.payload.id, title: cmd.payload.title || 'Unknown', channel: cmd.payload.channel || '', thumb: cmd.payload.thumb || '' });
+          renderSongRows(); showNotif('✅ Lagu ditambahkan dari remote');
+          if (playlist.length === 1) { currentIndex = 0; setTimeout(() => playSelected(), 300); }
+        }
+        break;
+    }
+    if (key) snapshot.ref.remove().catch(() => {});
+  });
+}
+
+/* ---------- messages from player window ---------- */
+window.addEventListener('message', e => {
+  const data = e.data;
+
+  if (data === 'ready') {
+    playerReady = true;
+    try { playerWindow.postMessage({ type: 'volume', val: volVal }, '*'); } catch(ex) {}
+    if (muteMode) {
+      try { playerWindow.postMessage({ type: 'mute', val: true }, '*'); } catch(ex) {}
+    }
+    if (pendingVideoId) {
+      try { playerWindow.postMessage({ type: 'play', id: pendingVideoId }, '*'); } catch(ex) {}
+      pendingVideoId = null;
+    }
+    return;
+  }
+
+  if (data?.type === 'ended') { songEnded(); return; }
+
+  if (data?.type === 'progress') { updateProgress(data.current, data.duration); return; }
+
+  if (data?.type === 'statechange') {
+    const state = data.state;
+    if (state === 1) {
+      isPlaying = true;
+      updatePlayBtn();
+      startProgressTimer();
+    } else if (state === 2) {
+      isPlaying = false;
+      updatePlayBtn();
+      stopProgressTimer();
+    }
+    return;
+  }
+});
+
+function songEnded() {
+  if (playlist.length === 0) return;
+  if (repeatMode) { setTimeout(() => playSelected(), 500); return; }
+  const finished = playlist[0].title;
+  playlist.shift();
+  currentIndex = 0;
+  isPlaying = false;
+  updatePlayBtn();
+  stopProgressTimer();
+  renderSongRows();
+  showNotif('✅ Selesai: ' + (finished?.substring(0, 30) || 'Lagu'));
+  if (playlist.length > 0) {
+    setTimeout(() => playSelected(), 800);
+  } else {
+    document.getElementById('nowPlayingText').textContent = 'Antrian kosong — cari lagu baru';
+    updatePreview(null);
+  }
+}
+
+/* ---------- progress / timecode ---------- */
+function updateProgress(cur, dur) {
+  const pct = dur > 0 ? (cur / dur * 100).toFixed(1) : 0;
+  document.getElementById('miniBarFill').style.width = pct + '%';
+  document.getElementById('tcElapsed').textContent = fmtTime(cur);
+  document.getElementById('tcTotal').textContent = fmtTime(dur);
+}
+function fmtTime(s) {
+  s = Math.floor(s || 0);
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+  return [h, m, ss].map(v => String(v).padStart(2, '0')).join(':');
+}
+function startProgressTimer() {
+  stopProgressTimer();
+  elapsedTimer = setInterval(() => {
+    elapsedSeconds++;
+    document.getElementById('tcElapsed').textContent = fmtTime(elapsedSeconds);
+  }, 1000);
+}
+function stopProgressTimer() {
+  clearInterval(elapsedTimer); elapsedTimer = null;
+  elapsedSeconds = 0;
+  document.getElementById('tcElapsed').textContent = '00:00:00';
+}
+
+/* ---------- QR ---------- */
+const CONTROL_URL = 'https://supiyantoian-gif.github.io/index.html/?remote=true';
+window.addEventListener('load', () => {
+  if (!isRemote) {
+    try {
+      new QRCode(document.getElementById('qrcode'), {
+        text: CONTROL_URL, width: 44, height: 44,
+        colorDark: '#000', colorLight: '#fff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    } catch(e) {}
+  } else {
+    document.getElementById('qr-container').style.display = 'none';
+    showNotif('📱 REMOTE MODE AKTIF');
+  }
+  if (isRemote) {
+    try { document.getElementById('openPlayerBtn').style.display = 'none'; } catch(e) {}
+  }
+});
+
+/* ---------- Keyboard ---------- */
+let vkShift = false, vkNumMode = false;
+const vkLayouts = {
+  letters: [
+    ['Q','W','E','R','T','Y','U','I','O','P'],
+    ['A','S','D','F','G','H','J','K','L'],
+    ['SHIFT','Z','X','C','V','B','N','M','⌫'],
+    ['123','SPASI','CARI ⏎']
+  ],
+  numbers: [
+    ['1','2','3','4','5','6','7','8','9','0'],
+    ['-','/','_',':',';','(',')','$','&','"'],
+    ['#','.',',','?','!','\'','@','%','+','⌫'],
+    ['ABC','SPASI','CARI ⏎']
+  ]
+};
+
+function buildVK() {
+  const rows = document.getElementById('vkRows');
+  rows.innerHTML = '';
+  const layout = vkNumMode ? vkLayouts.numbers : vkLayouts.letters;
+  layout.forEach(rowKeys => {
+    const rowEl = document.createElement('div');
+    rowEl.className = 'vk-row';
+    rowKeys.forEach(k => {
+      const btn = document.createElement('button');
+      btn.className = 'vk-key';
+      let label = k;
+      if (k === 'SHIFT') { label = vkShift ? '⬆ ON' : '⇧'; btn.classList.add('shift-key'); if (vkShift) btn.classList.add('active'); }
+      else if (k === '⌫') { btn.classList.add('delete-key'); }
+      else if (k === 'SPASI') { btn.classList.add('space-key'); label = 'SPASI'; }
+      else if (k === 'CARI ⏎') { btn.classList.add('action-key'); }
+      else if (k === '123' || k === 'ABC') { btn.classList.add('special'); }
+      else if (!vkNumMode && !vkShift) { label = k.toLowerCase(); }
+      btn.textContent = label;
+      btn.addEventListener('pointerdown', e => {
+        e.preventDefault(); btn.classList.add('pressed');
+        virtualKeyPress(k);
+        setTimeout(() => btn.classList.remove('pressed'), 100);
+      });
+      rowEl.appendChild(btn);
+    });
+    rows.appendChild(rowEl);
+  });
+}
+
+function virtualKeyPress(k) {
+  const input = document.getElementById('searchInput');
+  if (!input) return;
+  if (k === '⌫') { input.value = input.value.slice(0, -1); }
+  else if (k === 'CARI ⏎') { doSearch(); }
+  else if (k === 'SPASI') { input.value += ' '; }
+  else if (k === 'SHIFT') { vkShift = !vkShift; buildVK(); return; }
+  else if (k === '123') { vkNumMode = true; buildVK(); return; }
+  else if (k === 'ABC') { vkNumMode = false; buildVK(); return; }
+  else { const char = (!vkNumMode && !vkShift) ? k.toLowerCase() : k; input.value += char; if (vkShift && !vkNumMode) { vkShift = false; buildVK(); } }
+}
+
+/* ---------- YouTube search ---------- */
+let currentCatKeyword = '';
+async function doSearch() {
+  const raw = document.getElementById('searchInput').value.trim();
+  if (!raw) { showNotif('⚠ Masukkan judul lagu terlebih dahulu'); return; }
+
+  let catSuffix = '';
+  if (currentCatFilter === 'indonesia') catSuffix = ' indonesia';
+  else if (currentCatFilter === 'english') catSuffix = ' english';
+  else if (currentCatFilter === 'mandarin') catSuffix = ' mandarin chinese';
+  else if (currentCatFilter === 'new') catSuffix = ' 2024 2025';
+  else if (currentCatFilter === 'top100') catSuffix = ' top hits';
+
+  const searchQuery = raw.toLowerCase().includes('karaoke') ? raw + catSuffix : raw + catSuffix + ' karaoke';
+
+  document.getElementById('searchResults').innerHTML = '<div class="placeholder-msg">🔍 Mencari...</div>';
+  document.getElementById('searchOverlay').classList.add('visible');
+
+  const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=50&q=${encodeURIComponent(searchQuery)}&key=${API_KEY}`;
+  try {
+    const resp = await fetch(url);
+    const data = await resp.json();
+    const items = data.items || [];
+    const el = document.getElementById('searchResults');
+    el.innerHTML = '';
+    if (!items.length) { el.innerHTML = '<div class="placeholder-msg">Tidak ada hasil. Coba kata kunci lain.</div>'; return; }
+    items.forEach(item => {
+      const thumb = item.snippet?.thumbnails?.medium?.url || item.snippet?.thumbnails?.default?.url || '';
+      const div = document.createElement('div');
+      div.className = 'sr-item';
+      div.innerHTML = `<img class="sr-thumb" src="${thumb}"><div class="sr-info"><div class="sr-title">${item.snippet.title}</div><div class="sr-channel">${item.snippet.channelTitle}</div></div><button class="sr-add" title="Tambah ke antrian">+</button>`;
+      div.querySelector('.sr-add').onclick = e => { e.stopPropagation(); addToPlaylist(item); };
+      div.onclick = () => addToPlaylist(item);
+      el.appendChild(div);
+    });
+  } catch(e) {
+    document.getElementById('searchResults').innerHTML = '<div class="placeholder-msg">❌ Gagal konek ke YouTube API</div>';
+  }
+}
+
+function closeSearchOverlay() {
+  document.getElementById('searchOverlay').classList.remove('visible');
+}
+
+function addToPlaylist(item) {
+  let payload = null;
+  if (item?.id?.videoId) payload = { id: item.id.videoId, title: item.snippet.title, channel: item.snippet.channelTitle, thumb: item.snippet?.thumbnails?.medium?.url || '' };
+  else if (item?.id) payload = item;
+  else return;
+
+  if (isRemote) { sendCmd('add', payload); showNotif('📤 Mengirim lagu ke desktop...'); return; }
+
+  playlist.push(payload);
+  renderSongRows();
+  showNotif('✅ ' + (payload.title?.substring(0, 36) || 'Lagu') + ' — ditambahkan ke antrian');
+  closeSearchOverlay();
+
+  if (playlist.length === 1) { currentIndex = 0; playSelected(); }
+}
+
+/* ---------- Render song list ---------- */
+function renderSongRows() {
+  const el = document.getElementById('songRows');
+  if (!playlist.length) {
+    el.innerHTML = '<div class="placeholder-msg">Antrian kosong — cari lagu dan tambahkan</div>';
+    document.getElementById('nowPlayingText').textContent = 'Belum ada lagu yang diputar';
+    return;
+  }
+  el.innerHTML = '';
+  playlist.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.className = 'song-row' + (i === 0 ? ' now-play' : '') + (i === currentIndex && i !== 0 ? ' playing' : '');
+    div.innerHTML = `<span class="song-title-cell">${i === 0 ? '▶ ' : (i+1)+'. '}${s.title}</span><span class="song-artist-cell">${s.channel}</span>`;
+    div.onclick = () => { currentIndex = i; if (!isRemote) playSelected(); renderSongRows(); };
+    el.appendChild(div);
+  });
+  if (playlist[0]) {
+    document.getElementById('nowPlayingText').textContent = '▶ ' + playlist[0].title;
+    updatePreview(playlist[currentIndex]);
+  }
+  renderQueueModal();
+}
+
+/* ---------- Preview panel update ---------- */
+function updatePreview(song) {
+  const thumbEl = document.getElementById('previewThumb');
+  const infoEl = document.getElementById('previewInfo');
+  if (!song) {
+    thumbEl.innerHTML = '🎵';
+    infoEl.textContent = 'Pilih lagu untuk preview';
+    infoEl.style.color = 'rgba(255,255,255,0.3)';
+    return;
+  }
+  if (song.thumb) {
+    thumbEl.innerHTML = `<img src="${song.thumb}" alt="">`;
+  } else {
+    thumbEl.innerHTML = '🎵';
+  }
+  infoEl.textContent = song.title;
+  infoEl.style.color = '#ddd';
+}
+
+/* ---------- Queue modal ---------- */
+function showQueuePanel() {
+  renderQueueModal();
+  document.getElementById('queueModal').classList.add('visible');
+}
+
+function renderQueueModal() {
+  const body = document.getElementById('queueModalBody');
+  const countEl = document.getElementById('queueModalCount');
+  if (countEl) countEl.textContent = playlist.length + ' lagu dalam antrian';
+  if (!playlist.length) {
+    body.innerHTML = '<div class="placeholder-msg">Antrian kosong.</div>';
+    return;
+  }
+  body.innerHTML = '';
+  playlist.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = `display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid rgba(0,230,118,0.1);cursor:pointer;`;
+    div.innerHTML = `<span style="font-family:Orbitron,sans-serif;font-size:11px;color:rgba(0,230,118,0.5);min-width:20px;">${i === 0 ? '▶' : i+1}</span><img src="${s.thumb}" style="width:48px;height:32px;object-fit:cover;border-radius:2px;background:#111;"><div style="flex:1;min-width:0;"><div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${i===0?'color:var(--green);':''}">${s.title}</div><div style="font-size:10px;color:#888;">${s.channel}</div></div><button onclick="removeItem(${i},event)" style="background:rgba(255,23,68,0.1);border:1px solid rgba(255,23,68,0.3);color:#ff5252;width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">✕</button>`;
+    div.onclick = () => { currentIndex = i; if (!isRemote) playSelected(); renderSongRows(); };
+    body.appendChild(div);
+  });
+}
+
+function removeItem(index, e) {
+  if (e) e.stopPropagation();
+  playlist.splice(index, 1);
+  if (currentIndex >= playlist.length) currentIndex = Math.max(0, playlist.length - 1);
+  renderSongRows();
+  renderQueueModal();
+  showNotif('🗑 Lagu dihapus dari antrian');
+}
+
+/* ---------- Preview panel toggle ---------- */
+function togglePreviewPanel() {
+  const p = document.getElementById('previewPanel');
+  const btn = document.getElementById('previewToggleBtn');
+  const hidden = p.style.display === 'none';
+  p.style.display = hidden ? '' : 'none';
+  if (btn) btn.classList.toggle('active-btn', hidden);
+}
+
+/* ---------- Player window ---------- */
+function playSelected() {
+  if (isRemote) { sendCmd('play'); return; }
+  if (!playlist.length) { showNotif('⚠ Tidak ada lagu dalam antrian'); return; }
+  const s = playlist[currentIndex];
+  pendingVideoId = s.id;
+
+  if (!playerWindow || playerWindow.closed) {
+    openPlayer();
+  } else if (playerReady) {
+    try { playerWindow.postMessage({ type: 'play', id: s.id }, '*'); } catch(err) {}
+    pendingVideoId = null;
+  }
+
+  isPlaying = true;
+  updatePlayBtn();
+  startProgressTimer();
+  updatePreview(s);
+  renderSongRows();
+}
+
+function pauseVideo() {
+  if (isRemote) { sendCmd('pause'); return; }
+  isPlaying = false;
+  updatePlayBtn();
+  stopProgressTimer();
+  try { playerWindow?.postMessage({ type: 'pause' }, '*'); } catch(e) {}
+}
+
+function nextSong() {
+  if (isRemote) { sendCmd('next'); return; }
+  if (playlist.length > 1) {
+    playlist.shift();
+    currentIndex = 0;
+    isPlaying = false;
+    stopProgressTimer();
+    renderSongRows();
+    setTimeout(() => playSelected(), 300);
+    showNotif('⏭ Lagu berikutnya');
+  } else {
+    showNotif('⚠ Tidak ada lagu berikutnya dalam antrian');
+  }
+}
+
+function clearPlaylist() {
+  if (isRemote) { sendCmd('clear'); return; }
+  playlist = []; currentIndex = 0;
+  isPlaying = false;
+  updatePlayBtn();
+  stopProgressTimer();
+  try { playerWindow?.postMessage({ type: 'pause' }, '*'); } catch(e) {}
+  renderSongRows();
+  updatePreview(null);
+  renderQueueModal();
+  showNotif('🗑 Semua lagu dihapus dari antrian');
+}
+
+/* ---------- init ---------- */
+buildVK();
+document.getElementById('searchInput').addEventListener('click', () => {
+  document.getElementById('searchInput').select?.();
+});
+document.getElementById('openPlayerBtn').addEventListener('click', openPlayer);
+</script>
+</body>
+</html>
